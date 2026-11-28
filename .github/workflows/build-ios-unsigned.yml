@@ -27,6 +27,9 @@ jobs:
         with:
           install: frozen
 
+      - name: Run Skia postinstall (bun skips it)
+        run: node node_modules/@shopify/react-native-skia/scripts/install-skia.mjs
+
       - name: Link hoisted katex fonts for expo-font
         working-directory: apps/mobile
         run: ln -sfn ../../node_modules/katex katex
