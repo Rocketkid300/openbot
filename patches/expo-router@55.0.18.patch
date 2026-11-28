@@ -1,20 +1,7 @@
-diff --git a/node_modules/expo-router/.bun-tag-56c9414e0236469e b/.bun-tag-56c9414e0236469e
-new file mode 100644
-index 0000000000000000000000000000000000000000..e69de29bb2d1d6434b8b29ae775ad8c2e48c5391
 diff --git a/ios/LinkPreview/LinkPreviewNativeActionView.swift b/ios/LinkPreview/LinkPreviewNativeActionView.swift
-index b3901f0f8f61ed3369fdc394591f379057c7a9b5..459dbfbab3057fbe917204b3e76cb7e884327ec5 100644
 --- a/ios/LinkPreview/LinkPreviewNativeActionView.swift
 +++ b/ios/LinkPreview/LinkPreviewNativeActionView.swift
-@@ -107,7 +107,7 @@ class LinkPreviewNativeActionView: RouterViewWithLogger, LinkPreviewMenuUpdatabl
-       children: subActions
-     )
- 
--    if let subtitle = subtitle {
-+    if #available(iOS 16.0, *), let subtitle = subtitle {
-       menuAction.subtitle = subtitle
-     }
- 
-@@ -137,7 +137,7 @@ class LinkPreviewNativeActionView: RouterViewWithLogger, LinkPreviewMenuUpdatabl
+@@ -137,7 +137,7 @@
      baseUiAction.attributes = attributes
      baseUiAction.state = isOn == true ? .on : .off
  
