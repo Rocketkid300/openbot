@@ -72,7 +72,7 @@ struct ShareView: View {
   private var accent: Color { Color(hex: directory.accent) ?? Color.accentColor }
 
   var body: some View {
-    NavigationStack {
+    NavigationView {
       Group {
         if model.phase == .choosing {
           chooser
