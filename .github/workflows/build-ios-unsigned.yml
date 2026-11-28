@@ -54,7 +54,8 @@ jobs:
             -derivedDataPath "$RUNNER_TEMP/dd" \
             IPHONEOS_DEPLOYMENT_TARGET=15.1 \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
-            build | tail -40
+            build > "$RUNNER_TEMP/xcb.log" 2>&1 || { grep -E "error:|warning: unable" "$RUNNER_TEMP/xcb.log" | sort -u | head -200; tail -5 "$RUNNER_TEMP/xcb.log"; exit 1; }
+          tail -3 "$RUNNER_TEMP/xcb.log"
 
       - name: Package IPA
         run: |
