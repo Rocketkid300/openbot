@@ -45,8 +45,9 @@ jobs:
       - name: Build for device (unsigned)
         working-directory: apps/mobile/ios
         run: |
+          set -o pipefail
           WS=$(ls -d *.xcworkspace | head -1)
-          SCHEME=$(xcodebuild -workspace "$WS" -list -json | python3 -c "import json,sys;print(json.load(sys.stdin)['workspace']['schemes'][0])")
+          SCHEME=$(xcodebuild -workspace "$WS" -list -json | python3 -c "import json,sys;s=json.load(sys.stdin)['workspace']['schemes'];print('OpenBot' if 'OpenBot' in s else s[0])")
           echo "scheme=$SCHEME"
           xcodebuild -workspace "$WS" -scheme "$SCHEME" -configuration Release \
             -sdk iphoneos -destination 'generic/platform=iOS' \
