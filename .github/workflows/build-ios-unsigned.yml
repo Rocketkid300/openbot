@@ -36,6 +36,8 @@ jobs:
 
       - name: Generate native iOS project
         working-directory: apps/mobile
+        env:
+          OPENBOT_SKIP_WATCH: "1"
         run: bunx expo prebuild --platform ios --no-install
 
       - name: Install pods
