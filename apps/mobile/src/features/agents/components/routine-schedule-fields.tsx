@@ -1,4 +1,4 @@
-import { Host } from "@expo/ui";
+import { Host } from "@expo/ui/swift-ui";
 import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
 import type { MobileTextKey } from "@openbot/i18n/mobile";
 import {

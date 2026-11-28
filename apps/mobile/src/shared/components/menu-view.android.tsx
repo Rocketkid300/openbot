@@ -1,4 +1,3 @@
-import type { MenuAction, MenuComponentProps, MenuComponentRef } from "@expo/ui/community/menu";
 import { Menu, type MenuTriggerRef, Separator, SubMenu, Typography } from "heroui-native";
 import type { LucideIcon } from "lucide-react-native";
 import Archive from "lucide-react-native/icons/archive";
@@ -65,8 +64,9 @@ import { BackHandler, Pressable, StyleSheet, useWindowDimensions, View, type Vie
 import { ScrollView } from "react-native-gesture-handler";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useCSSVariable } from "uniwind";
+import type { MenuAction, MenuComponentProps, MenuComponentRef } from "./ui-menu/types";
 
-export type { MenuAction, MenuComponentRef } from "@expo/ui/community/menu";
+export type { MenuAction, MenuComponentRef } from "./ui-menu/types";
 
 const ICONS: Partial<Record<string, LucideIcon>> = {
   archivebox: Archive,

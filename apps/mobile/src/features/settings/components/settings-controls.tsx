@@ -1,5 +1,4 @@
-import { Host } from "@expo/ui";
-import { HStack, Image, Menu, Picker, Text } from "@expo/ui/swift-ui";
+import { Host, HStack, Image, Menu, Picker, Text } from "@expo/ui/swift-ui";
 import {
   accessibilityLabel,
   accessibilityValue,

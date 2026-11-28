@@ -1,4 +1,4 @@
-import { Host } from "@expo/ui";
+import { Host } from "@expo/ui/swift-ui";
 import { eventFilterDraftsValid, eventFiltersFromDrafts } from "@openbot/contracts/event-filter-value";
 import { INPUT_LIMITS } from "@openbot/contracts/input-limits";
 import {

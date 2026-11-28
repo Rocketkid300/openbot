@@ -237,15 +237,6 @@
         }
       ],
       [
-        "expo-widgets",
-        {
-          "bundleIdentifier": "run.openbot.mobile.ExpoWidgetsTarget",
-          "groupIdentifier": "group.run.openbot.mobile",
-          "enablePushNotifications": true,
-          "frequentUpdates": true
-        }
-      ],
-      [
         "./plugins/with-notification-service",
         {
           "targetName": "OpenBotNotificationService",

@@ -109,7 +109,7 @@ const withExtensionProject = (config) =>
     });
     if (!groupKey) throw new Error(`The Xcode project has no ${TARGET_NAME} group.`);
     const group = objects.PBXGroup[groupKey];
-    // expo-sharing and expo-widgets both add a reference to an `Info.plist`. The xcode package gives
+    // expo-sharing and the share extension both add a reference to an `Info.plist`. The xcode package gives
     // the second one the reference of the first, and Xcode cannot open a project with one reference in
     // two groups. The extension gets its own reference; its build settings name the file already.
     for (const child of group.children) {

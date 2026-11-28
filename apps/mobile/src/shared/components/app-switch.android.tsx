@@ -1,16 +1,7 @@
-import type { SwitchProps } from "@expo/ui";
 import { Switch as ComposeSwitch, Row, Text } from "@expo/ui/jetpack-compose";
-import {
-  defaultMinSize,
-  fillMaxWidth,
-  IntrinsicSize,
-  toggleable,
-  weight,
-  width,
-} from "@expo/ui/jetpack-compose/modifiers";
+import { fillMaxWidth, toggleable, weight } from "@expo/ui/jetpack-compose/modifiers";
 import { useCSSVariable } from "uniwind";
-
-const MIN_INTERACTIVE_SIZE = 48;
+import type { SwitchProps } from "./app-switch";
 
 export function AppSwitch({ value, onValueChange, label, disabled, modifiers }: SwitchProps) {
   const accent = String(useCSSVariable("--openbot-accent"));
@@ -30,10 +21,7 @@ export function AppSwitch({ value, onValueChange, label, disabled, modifiers }: 
         disabledCheckedBorderColor: disabledAccent,
         disabledCheckedThumbColor: onAccent,
       }}
-      modifiers={[
-        ...(modifiers ?? []),
-        ...(labeled ? [defaultMinSize({ minWidth: MIN_INTERACTIVE_SIZE, minHeight: MIN_INTERACTIVE_SIZE })] : []),
-      ]}
+      modifiers={[...(modifiers ?? [])]}
     />
   );
   if (!labeled) return toggle;
@@ -43,7 +31,6 @@ export function AppSwitch({ value, onValueChange, label, disabled, modifiers }: 
       horizontalArrangement={{ spacedBy: 8 }}
       modifiers={[
         fillMaxWidth(),
-        width(IntrinsicSize.Max),
         toggleable(value, () => !disabled && onValueChange(!value), { role: "switch", enabled: !disabled }),
       ]}
     >

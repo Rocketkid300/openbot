@@ -15,7 +15,7 @@ const { buildPage } = require("./with-share-target");
 //
 // The intents read the file that the app writes to the App Group
 // (`src/features/shortcuts/model/shortcut-directory.ts`), and the servers, the agent pictures and
-// the session of the share extension. `expo-widgets` and `with-share-target.js` add both entitlements, so this plugin adds none.
+// the session of the share extension. `with-share-target.js` adds both entitlements, so this plugin adds none.
 
 const SOURCE_DIRECTORY = path.join(__dirname, "shortcuts");
 const SOURCES = ["ShortcutData.swift", "ShortcutIntents.swift", "ShortcutSend.swift", "ShortcutSnippets.swift"];
