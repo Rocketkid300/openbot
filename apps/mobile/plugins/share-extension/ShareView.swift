@@ -83,19 +83,22 @@ struct ShareView: View {
       .tint(accent)
       .navigationTitle(directory.t("mobile.app.route.share"))
       .navigationBarTitleDisplayMode(.inline)
-      .toolbar {
-        if model.phase == .choosing {
-          ToolbarItem(placement: .cancellationAction) {
+      // navigationBarItems instead of toolbar: the toolbar builder is ambiguous on the iOS 15 SDK.
+      .navigationBarItems(
+        leading: Group {
+          if model.phase == .choosing {
             Button(directory.t("common.cancel"), action: model.onCancel)
           }
-          ToolbarItem(placement: .confirmationAction) {
+        },
+        trailing: Group {
+          if model.phase == .choosing {
             Button(directory.t("mobile.share.extension.send")) {
               if let agent = model.selectedAgent { model.onSend(agent) }
             }
             .disabled(!model.canSend)
           }
         }
-      }
+      )
     }
   }
 
@@ -108,8 +111,7 @@ struct ShareView: View {
         ForEach(model.content.files.indices, id: \.self) { index in
           Label(model.content.files[index].name, systemImage: "doc").lineLimit(1)
         }
-        TextField(directory.t("mobile.share.extension.message"), text: $model.message, axis: .vertical)
-          .lineLimit(1...5)
+        TextField(directory.t("mobile.share.extension.message"), text: $model.message)
       } header: {
         Text(directory.t("mobile.share.content"))
       } footer: {
