@@ -468,6 +468,7 @@
   ],
   "patchedDependencies": {
     "@expo/cli@55.0.37": "patches/@expo%2Fcli@55.0.37.patch",
+    "expo-router@55.0.18": "patches/expo-router@55.0.18.patch",
     "react-native-reserved-regions@0.2.0": "patches/react-native-reserved-regions@0.2.0.patch",
     "expo-image@55.0.11": "patches/expo-image@55.0.11.patch",
     "@kobalte/core@2.0.0-alpha.0": "patches/@kobalte%2Fcore@2.0.0-alpha.0.patch",
