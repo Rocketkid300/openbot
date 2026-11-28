@@ -2,6 +2,9 @@ name: Build unsigned iOS IPA
 
 on:
   workflow_dispatch:
+  push:
+    branches: [ios15-sdk55]
+    paths: ["apps/mobile/**", ".github/workflows/build-ios-unsigned.yml", "patches/**", "package.json", "bun.lock"]
 
 permissions: {}
 
