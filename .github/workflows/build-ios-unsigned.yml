@@ -27,6 +27,10 @@ jobs:
         with:
           install: frozen
 
+      - name: Link hoisted katex fonts for expo-font
+        working-directory: apps/mobile
+        run: ln -sfn ../../node_modules/katex katex
+
       - name: Generate native iOS project
         working-directory: apps/mobile
         run: bunx expo prebuild --platform ios --no-install
